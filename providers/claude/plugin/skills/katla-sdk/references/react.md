@@ -68,7 +68,9 @@ function CookieList() {
 
 ### useKatlaConsent
 
-Read current consent state and subscribe to changes.
+Read current consent state and subscribe to changes. A returning visitor's stored choice is
+there as soon as the component has mounted, so `consent` is `null` only while the visitor has
+not chosen yet, and during server rendering.
 
 ```tsx
 import { useKatlaConsent } from '@katla.app/sdk/react';
@@ -92,7 +94,7 @@ function ConsentStatus() {
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `consent` | `ConsentState \| null` | Current consent per category, or `null` if none |
+| `consent` | `ConsentState \| null` | Current consent per category: the stored choice once mounted, then every change. `null` if the visitor has not chosen |
 | `onChange` | `(callback) => () => void` | Subscribe to consent changes; returns unsubscribe |
 
 ### useKatlaClient
@@ -164,7 +166,7 @@ function MyConsentUI() {
 | `hasDecision` | `boolean` | `true` after the visitor has made a consent choice |
 | `open` | `boolean` | Whether the preferences panel is visible |
 | `setOpen` | `(open: boolean) => void` | Toggle the preferences panel |
-| `selected` | `ManageableCategory[]` | Currently selected categories |
+| `selected` | `ManageableCategory[]` | Categories toggled on in the panel. Filled from the visitor's stored choice each time the panel opens |
 | `availableCategories` | `ManageableCategory[]` | Categories that have cookies |
 | `toggleCategory` | `(cat: ManageableCategory) => void` | Toggle a category on/off |
 | `acceptAll` | `() => void` | Accept all categories and close the panel |
