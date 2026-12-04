@@ -259,8 +259,8 @@ itself cannot be edited, but four things can be adjusted:
 
 | To change | How |
 |---|---|
-| Company details (name, contact email, DPO, address, registration number) | `katla_generate_privacy_policy`. The full policy needs a name and contact email first - ask the user for them, never invent them |
-| Which policy: full, cookie policy only, or just the cookie table | `format` in the embed URL (`katla_get_policy` or `katla_get_install_snippet` builds it) |
+| Company details (name, contact email, DPO, address, registration number) | `katla_generate_privacy_policy`. The full and privacy-only policies need a name and contact email first - ask the user for them, never invent them |
+| Which policy: full, privacy policy only, cookie policy only, or just the cookie table (`privacy` and `cookie` on two pages split the full policy) | `format` in the embed URL (`katla_get_policy` or `katla_get_install_snippet` builds it) |
 | Language | `locale` in the embed URL; omit it to follow each visitor's browser |
 | Where the banner links to it | `privacyPolicyUrl` / `cookiePolicyUrl` with `katla_update_site_settings` |
 

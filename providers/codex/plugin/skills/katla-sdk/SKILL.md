@@ -274,7 +274,7 @@ export default { siteId: 'your-site-id', dir: '.katla' };
 <script src="https://cdn.katla.app/{siteId}/policy.js"></script>
 ```
 
-Supports `?format=full|cookie|table` and `?locale=de-DE`. Customizable via `window.KatlaPolicy.classes` or `window.KatlaPolicy.styles`.
+Supports `?format=full|privacy|cookie|table` and `?locale=de-DE`. Customizable via `window.KatlaPolicy.classes` or `window.KatlaPolicy.styles`.
 
 ## CLI Reference
 

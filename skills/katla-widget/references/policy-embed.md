@@ -20,12 +20,18 @@ Control which policy content is rendered with the `format` query parameter:
 | Parameter | Description |
 |-----------|-------------|
 | `full` | Full cookie + privacy policy (default) |
+| `privacy` | Privacy policy only, with a short section pointing to the cookie policy |
 | `cookie` | Cookie policy only |
 | `table` | Cookie table only |
 
 ```html
 <script src="https://cdn.katla.app/{siteId}/policy.js?format=cookie"></script>
 ```
+
+`full` and `privacy` need the company details saved. For a privacy page and a cookie page,
+put `format=privacy` on one and `format=cookie` on the other. Never both on the same page:
+each renders into `#katla-policy`. The privacy policy links to the site's `cookiePolicyUrl`
+setting, so set that to the cookie policy page.
 
 ## Locale
 
@@ -59,6 +65,7 @@ You can apply CSS classes and inline styles to every generated HTML element by s
 | `td` | `<td>` data cells |
 | `ul` | `<ul>` lists |
 | `li` | `<li>` list items |
+| `a` | `<a>` links (the privacy policy's link to the cookie policy) |
 | `strong` | `<strong>` bold text |
 | `em` | `<em>` italic text |
 

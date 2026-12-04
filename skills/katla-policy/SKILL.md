@@ -29,8 +29,9 @@ that can be changed are listed under [What can be adjusted](#what-can-be-adjuste
 2. **A completed cookie scan.** The cookie policy and cookie table list what the last scan
    found, so a site that has never been scanned renders an empty list. Scans cost against
    the user's plan: ask before starting one with `katla_scan_site`.
-3. **Company details, for the full policy.** The `full` format (privacy policy and cookie
-   policy together) renders nothing until a company name and contact email are saved. Check
+3. **Company details, for the privacy policy.** The `full` format (privacy policy and cookie
+   policy together) and the `privacy` format (privacy policy alone) render nothing until a
+   company name and contact email are saved. Check
    with `katla_get_policy` (`companyDetailsSaved`). If they are missing, ask the user for
    them and save them with `katla_generate_privacy_policy`, or have the user fill them in
    on the Policies page of the Katla dashboard. Never invent a company name, address,
@@ -43,9 +44,15 @@ Without the MCP server, the site ID is in the Katla dashboard under **Policies**
 
 | `format` | Renders |
 |---|---|
-| `full` (default) | Privacy policy and cookie policy |
+| `full` (default) | Privacy policy and cookie policy, on one page |
+| `privacy` | Privacy policy only, with a short section pointing to the cookie policy |
 | `cookie` | Cookie policy only |
 | `table` | The cookie table only, for a site that writes its own policy around it |
+
+For a separate privacy page and cookie page, use `privacy` on one and `cookie` on the other.
+Never put both embeds on the same page: each renders into `#katla-policy`. The privacy policy
+links its mention of the cookie policy to `cookiePolicyUrl` (Step 4), so set that once the
+cookie policy page is live.
 
 `locale` sets the language (for example `de-DE`, `sv-SE`). Leave it out to follow each
 visitor's browser language, falling back to English. On a site that is already translated,
@@ -121,7 +128,7 @@ policy script:
 <script src="https://cdn.katla.app/{siteId}/policy.js"></script>
 ```
 
-Keys: `wrapper, h1, h2, h3, p, ul, li, tableWrapper, table, thead, tbody, tr, th, td, strong, em`.
+Keys: `wrapper, h1, h2, h3, p, ul, li, a, tableWrapper, table, thead, tbody, tr, th, td, strong, em`.
 All are optional. When a key has both a class and a style, both are applied. Each table already
 sits in a `tableWrapper` box that scrolls sideways on narrow screens, so there is no need to make
 the table itself scrollable.
@@ -130,7 +137,7 @@ the table itself scrollable.
 
 The consent banner links to the privacy and cookie policy. Once the page is published, set
 its full URL as `privacyPolicyUrl` (and `cookiePolicyUrl`, if the cookie policy has its own
-page) with `katla_update_site_settings`, or on the Banner page of the dashboard. Without
+page, as with the `privacy` and `cookie` formats) with `katla_update_site_settings`, or on the Banner page of the dashboard. Without
 this the banner's policy link goes nowhere useful.
 
 If the site has a footer, put the policy link there next to the "Cookie settings" link, if
