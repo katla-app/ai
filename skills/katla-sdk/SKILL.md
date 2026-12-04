@@ -161,10 +161,11 @@ Add `katla pull` to prebuild: `"prebuild": "katla pull your-site-id"`.
 Read `references/vanilla.md` for the full JavaScript API and widget usage.
 
 **Widget (simplest):** if the user wants Katla's hosted banner rather than a custom
-implementation, use the `katla-widget` skill instead. It is one tag in `<head>`:
+implementation, use the `katla-widget` skill instead. It is one tag, first in `<head>`, with no
+`async` or `defer`:
 
 ```html
-<script src="https://cdn.katla.app/{siteId}.js" defer></script>
+<script src="https://cdn.katla.app/{siteId}.js"></script>
 ```
 
 Use either the widget or the SDK provider on a page, not both.

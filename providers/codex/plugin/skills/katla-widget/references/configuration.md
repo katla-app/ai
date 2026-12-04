@@ -25,16 +25,19 @@ You can also get it from the CLI with `katla install example.com`.
 If you would rather link it, `{siteId}.js` serves the same loader:
 
 ```html
-<script src="https://cdn.katla.app/{siteId}.js" defer></script>
+<script src="https://cdn.katla.app/{siteId}.js"></script>
 ```
 
-This costs a connection to another origin before the loader can run, and on a cold connection
-that is usually enough to lose the Consent Mode race. Everything else behaves identically.
+Put it first in `<head>` and leave out `async` and `defer`. With either one the browser runs the
+loader later, usually after your Google tag has started, and Google records the Consent Mode
+default as late. Without them the browser waits for the loader before it reads on, which keeps
+the default ahead of your Google tag but costs a connection to another origin before the page
+can render. Everything else behaves identically.
 
 ### The loader
 
 ```html
-<script src="https://cdn.katla.app/{siteId}.js" defer></script>
+<script src="https://cdn.katla.app/{siteId}.js"></script>
 ```
 
 Under half a kilobyte. It sends the visitor's browser language and loads only that one - about
@@ -45,14 +48,15 @@ English, so an unrecognised tag never fails.
 Add `locale` to skip detection and pin one language:
 
 ```html
-<script src="https://cdn.katla.app/{siteId}.js?locale=sv-se" defer></script>
+<script src="https://cdn.katla.app/{siteId}.js?locale=sv-se"></script>
 ```
 
 An unrecognised locale resolves to the closest language we publish, and to English if there is
 no such language.
 
 **If you use Google Consent Mode, use the loader.** It declares the consent default the moment
-it is parsed, which is well before your Google tag initialises. The single-language script
+it is parsed, which is well before your Google tag initialises, as long as the tag has no
+`async` or `defer`. The single-language script
 declares one too, but from inside a much larger deferred file that `gtag.js` routinely beats -
 see [Google Consent Mode](https://docs.katla.app/google-consent-mode).
 
@@ -77,9 +81,10 @@ The loader is small enough to paste into the page instead of linking to it. Copy
 
 This is the fastest correct install, and the difference is not marginal. A linked loader cannot
 run until a connection to another origin has been opened - DNS, TLS and a round trip, which is
-most of its cost, not its size. Inlined, it runs while the parser is still in `<head>`, so the
-Google Consent Mode default is declared before your Google tag can initialise. If you have ever
-seen `_ga` appear before the banner did, this is the fix.
+most of its cost, not its size - and the page waits for it. Inlined, it runs at once while the
+parser is still in `<head>`, so the Google Consent Mode default is declared before your Google
+tag can initialise and nothing is held up. If you have ever seen `_ga` appear before the banner
+did, a Katla tag with `async` or `defer` is the usual cause, and this is the fix.
 
 Pinning a language makes the snippet smaller still, because locale handling drops out of it
 entirely:
@@ -109,7 +114,7 @@ side by side under matching names:
 ```
 
 ```html
-<script src="/static/katla.js" defer></script>
+<script src="/static/katla.js"></script>
 ```
 
 The loader resolves its sibling from its own URL - everything before `.js` - so as long as the
