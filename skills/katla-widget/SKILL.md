@@ -243,9 +243,9 @@ values.
    scale rather than a different hue.
 7. **Show the user** the values and where each came from, ask whether to use them, and
    save only once they agree. With the MCP server, show them with `katla_preview_banner`:
-   it renders the real banner with the values on top and saves nothing. In Claude on the
-   web or desktop the preview opens in the chat with a Save button; elsewhere, give the
-   user the dashboard link in its result. If they decline, leave the defaults and tell them
+   it renders the real banner with the values on top and saves nothing. In chats that show
+   MCP Apps (Claude, ChatGPT) the preview opens in the chat with a Save button; elsewhere,
+   give the user the dashboard link in its result. If they decline, leave the defaults and tell them
    the colours can be set later on the **Appearance** page. Layout, position and blocking
    are choices, not something to infer: keep the defaults unless the user asks.
 
@@ -264,7 +264,20 @@ save and serves it after its own styles. Never put it in the site's own styleshe
 - Fonts, corners and shadows go through variables on `#katla-widget-root .katla-widget`
   and `#katla-widget-root .katla-modal-backdrop`: `--katla-font`, `--katla-radius-sm`
   (buttons), `--katla-radius-lg` (banner card), `--katla-radius-xl` (dialog card),
-  `--katla-shadow-box`, `--katla-overlay`. Colours stay in `colors`.
+  `--katla-shadow-box`, `--katla-overlay`.
+- Colours: never hard-code the site's palette in CSS. Read it with `var()`:
+  `--katla-primary` (Accept, switches), `--katla-on-primary` (text on it),
+  `--katla-secondary` (Reject), `--katla-on-secondary`, `--katla-accent`,
+  `--katla-surface` (the card), `--katla-text`, `--katla-text-muted`, `--katla-border`,
+  `--katla-divider`. Each holds the colour of the scheme the banner shows, so a rule using
+  them works in light and dark mode. To change a colour itself, pass `colors` instead:
+  Katla derives the hover shades, button text and borders from it.
+- Light and dark: with the variables there is nothing more to do. For a value of its own
+  in dark mode (only when the site's `theme` is `system`), put it in
+  `@media (prefers-color-scheme: dark) { ... }`, and if the site has a dark mode switch,
+  also in `.dark #katla-widget-root ...` and the light value in `.light #katla-widget-root
+  ...`. The previews follow the viewer's device for those rules, not their Light/Dark
+  buttons, so tell the user to check them on the live site.
 - Style the answer buttons together: `[data-katla-part="actions"] button`. A size, weight
   or padding change to Accept alone is refused, and so is anything that hides, fades,
   shrinks or moves away Accept, Reject, Opt out, Save or what holds them. Also refused:
@@ -276,6 +289,14 @@ save and serves it after its own styles. Never put it in the site's own styleshe
 
 Custom CSS is on the Starter plan and up; on a free site, say so and stop at colours and
 radius. The full reference is at https://docs.katla.app/widget#custom-css.
+
+**Teams with several sites** may share a **brand kit**: colours and a banner look that sites
+follow (Pro plan and up). `katla_get_site` shows `useTeamBranding` / `useTeamBanner` when a
+site follows it, and then its own values are refused. Ask whether the change is for this site
+or for every site on the kit: for the kit, `katla_get_brand_kit` lists the sites, preview with
+`katla_preview_banner` and `brandKit: true`, then `katla_update_brand_kit` (owners and admins);
+for this site alone, pass `useBrandKitBanner: false` (or `useBrandKitColors: false`) to
+`katla_update_site_settings` first.
 
 Without the MCP server, the colours are on the site's **Appearance** page in the Katla
 dashboard, which also offers the scan's suggestion; radius, theme, layout and custom CSS are
