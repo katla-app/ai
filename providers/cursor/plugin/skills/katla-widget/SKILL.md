@@ -189,9 +189,10 @@ colours here has to find them on the dashboard's **Appearance** page afterwards.
 is the step; saving is the user's decision. Never save colours the user has not seen and
 agreed to.
 
-The banner's look is configuration, not code: never restyle it with CSS overrides from the
-site. Instead read the site's design and set the banner's colours, corner radius and theme
-with `katla_update_site_settings`, so it looks like part of the site.
+The banner's look is configuration, not code: never restyle it from the site's own
+stylesheet. Instead read the site's design and set the banner's colours, corner radius and
+theme with `katla_update_site_settings`, so it looks like part of the site. For more than
+that (the site's font, its button shape, a border), see "Custom CSS" below.
 
 The colours are the site's **branding**, not the banner's alone: Katla's accessibility
 widget wears the same ones, so saving them restyles both. Say so when you show the user the
@@ -241,13 +242,44 @@ values.
    `background` 3:1. If the brand colour is too pale, take a darker shade from the same
    scale rather than a different hue.
 7. **Show the user** the values and where each came from, ask whether to use them, and
-   save only once they agree. If they decline, leave the defaults and tell them the colours
-   can be set later on the **Appearance** page. Layout, position and blocking are choices,
-   not something to infer: keep the defaults unless the user asks.
+   save only once they agree. With the MCP server, show them with `katla_preview_banner`:
+   it renders the real banner with the values on top and saves nothing. In Claude on the
+   web or desktop the preview opens in the chat with a Save button; elsewhere, give the
+   user the dashboard link in its result. If they decline, leave the defaults and tell them
+   the colours can be set later on the **Appearance** page. Layout, position and blocking
+   are choices, not something to infer: keep the defaults unless the user asks.
+
+### Custom CSS (paid plans)
+
+When the user wants the banner to match more than colours and corners, write CSS for it and
+pass it as `customCss` to `katla_update_site_settings`. Katla stores it, checks it on every
+save and serves it after its own styles. Never put it in the site's own stylesheet.
+
+- Start every selector with `#katla-widget-root`, and name parts with
+  `[data-katla-part="..."]`: `box`, `title`, `text`, `links`, `actions` (the row of answer
+  buttons), `accept`, `reject`, `customize`, `opt-out`, `save`, `close`, `dialog`,
+  `category`, `toggle`, `icon`. Put `.katla-widget` in front for the banner only and
+  `.katla-modal-backdrop` for the preferences dialog only. Never use Katla's other class
+  names: they are shortened and change between releases.
+- Fonts, corners and shadows go through variables on `#katla-widget-root .katla-widget`
+  and `#katla-widget-root .katla-modal-backdrop`: `--katla-font`, `--katla-radius-sm`
+  (buttons), `--katla-radius-lg` (banner card), `--katla-radius-xl` (dialog card),
+  `--katla-shadow-box`, `--katla-overlay`. Colours stay in `colors`.
+- Style the answer buttons together: `[data-katla-part="actions"] button`. A size, weight
+  or padding change to Accept alone is refused, and so is anything that hides, fades,
+  shrinks or moves away Accept, Reject, Opt out, Save or what holds them. Also refused:
+  more than 10 KB, `@import`, `@font-face` and nested rules. Use a font the site already
+  loads.
+- Show it with `katla_preview_banner` (same `customCss`), revise until the user is happy,
+  then save. To try it on real visitors first, pass it as a variant's `customCss` to
+  `katla_create_experiment`. `""` removes it.
+
+Custom CSS is on the Starter plan and up; on a free site, say so and stop at colours and
+radius. The full reference is at https://docs.katla.app/widget#custom-css.
 
 Without the MCP server, the colours are on the site's **Appearance** page in the Katla
-dashboard, which also offers the scan's suggestion; radius, theme and layout are on the
-**Cookie banner** page.
+dashboard, which also offers the scan's suggestion; radius, theme, layout and custom CSS are
+on the **Cookie banner** page.
 
 With the SDK the banner is the site's own components, so none of this applies there.
 
