@@ -17,7 +17,7 @@ homepage: https://docs.katla.app/policy-embed
 Katla writes the site's privacy and cookie policy from its cookie scan and the company
 details saved in the dashboard, in 13 languages. The policy is served from Katla's CDN and
 rendered into the page by a small script, so it updates itself when a new scan finds
-different cookies. Nobody edits the text by hand, and neither should you: the four things
+different cookies. Nobody edits the text by hand, and neither should you: the things
 that can be changed are listed under [What can be adjusted](#what-can-be-adjusted).
 
 ## Prerequisites
@@ -36,6 +36,12 @@ that can be changed are listed under [What can be adjusted](#what-can-be-adjuste
    them and save them with `katla_generate_privacy_policy`, or have the user fill them in
    on the Policies page of the Katla dashboard. Never invent a company name, address,
    registration number or DPO. The `cookie` and `table` formats work without them.
+4. **What the site does with data people give it, for the privacy policy.** A scan finds cookies,
+   not order forms. Pass `activities` to `katla_generate_privacy_policy` with what applies:
+   `shop` (orders and payments), `accounts` (people can register and log in), `newsletter` (news
+   or offers by email), `contact` (a contact form, chat or support email). Each adds a section to
+   the policy. You can suggest a list from the site's code, but the text is published in the
+   company's name, so have the user confirm it before saving.
 
 Without the MCP server, the site ID is in the Katla dashboard under **Policies** or
 **Install**. Never guess one.
@@ -148,6 +154,7 @@ there is one.
 | To change | How |
 |---|---|
 | Company details (name, contact email, DPO, address, registration number) | `katla_generate_privacy_policy`, or the Policies page in the dashboard. Only the fields passed change |
+| What the site does with data people give it | `activities` in `katla_generate_privacy_policy`, or **What your site does** on the Policies page. The list replaces the saved one |
 | Which policy is shown | `format` in the embed URL |
 | Language | `locale` in the embed URL |
 | Where the banner links | `privacyPolicyUrl` / `cookiePolicyUrl` with `katla_update_site_settings` |
