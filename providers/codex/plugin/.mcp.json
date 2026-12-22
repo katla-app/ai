@@ -2,7 +2,18 @@
   "mcpServers": {
     "katla": {
       "type": "http",
-      "url": "https://api.katla.app/mcp"
+      "url": "https://api.katla.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.katla.app/oauth/authorize",
+            "tokenUrl": "https://api.katla.app/oauth/token",
+            "registrationUrl": "https://api.katla.app/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
     }
   }
 }
