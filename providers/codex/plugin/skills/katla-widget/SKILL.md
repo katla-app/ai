@@ -272,12 +272,16 @@ save and serves it after its own styles. Never put it in the site's own styleshe
   `--katla-divider`. Each holds the colour of the scheme the banner shows, so a rule using
   them works in light and dark mode. To change a colour itself, pass `colors` instead:
   Katla derives the hover shades, button text and borders from it.
-- Light and dark: with the variables there is nothing more to do. For a value of its own
-  in dark mode (only when the site's `theme` is `system`), put it in
-  `@media (prefers-color-scheme: dark) { ... }`, and if the site has a dark mode switch,
-  also in `.dark #katla-widget-root ...` and the light value in `.light #katla-widget-root
-  ...`. The previews follow the viewer's device for those rules, not their Light/Dark
-  buttons, so tell the user to check them on the live site.
+- Light and dark: with the variables there is nothing more to do. For a colour of its
+  own, write both values with `light-dark(#lightvalue, #darkvalue)`: the banner declares
+  its scheme, so this follows every Theme setting, the site's own switch and the previews'
+  Light/Dark buttons. Put a plain declaration of the light value before it for browsers
+  older than Chrome 123, Firefox 120 or Safari 17.5. `light-dark()` takes colours only. For
+  anything else that differs in dark mode (only when the site's `theme` is `system`), put
+  it in `@media (prefers-color-scheme: dark) { ... }`, and if the site has a dark mode
+  switch, also in `.dark #katla-widget-root ...` and the light value in
+  `.light #katla-widget-root ...`. The previews follow the viewer's device for those rules,
+  not their Light/Dark buttons, so tell the user to check them on the live site.
 - Style the answer buttons together: `[data-katla-part="actions"] button`. A size, weight
   or padding change to Accept alone is refused, and so is anything that hides, fades,
   shrinks or moves away Accept, Reject, Opt out, Save or what holds them. Also refused:
