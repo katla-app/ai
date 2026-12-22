@@ -40,7 +40,8 @@ that can be changed are listed under [What can be adjusted](#what-can-be-adjuste
    not order forms. Pass `activities` to `katla_generate_privacy_policy` with what applies:
    `shop` (orders and payments), `accounts` (people can register and log in), `newsletter` (news
    or offers by email), `contact` (a contact form, chat or support email). Each adds a section to
-   the policy. You can suggest a list from the site's code, but the text is published in the
+   the policy. When a scan found a shop, `katla_get_policy` says so in `shopFound`. You can also
+   suggest a list from the site's code, but the text is published in the
    company's name, so have the user confirm it before saving.
 
 Without the MCP server, the site ID is in the Katla dashboard under **Policies** or
