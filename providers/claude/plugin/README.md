@@ -38,16 +38,18 @@ The plugin runs no scripts and has no hooks. Through it, Claude talks to one ser
   Claude Code can ask you first.
 - **Company details for your policy.** If you ask Claude to set up the privacy policy, it
   sends the company name and privacy contact email and, if you give them, a DPO email, the
-  company address and its registration number. Katla stores them with your site until you
-  change or remove them.
+  company address and its registration number. With your confirmation it also sends which of
+  these your site does: orders, accounts, newsletters, contact forms. Katla stores all of it
+  with your site until you change or remove it, and the policy text shows it publicly.
+- **How your banner looks.** If you agree to match the banner to your site, Claude reads the
+  colours in your code and sends the values you approve, along with any custom CSS you ask for.
 - **Consent records** come back without names, emails or IP addresses: an ID, what was
   accepted or rejected, and when.
 
 Two things the skills can lead Claude to do outside the MCP server:
 
-- **Install Katla's packages from npm**: `@katla.app/sdk` for a custom banner and, only when
-  you ask for it, the `@katla.app/cli` command line tool. The CLI signs in through your
-  browser and talks to Katla's API at `api.katla.app`, the same service as the MCP server.
+- **Add Katla's SDK to your project.** Only when you ask for a custom banner, Claude adds
+  `@katla.app/sdk` from npm to that project's dependencies. Nothing is installed globally.
 - **Add Katla's script to your site.** The code Claude writes loads the banner from
   `cdn.katla.app`. Once you deploy it, your site sends its visitors' consent choices to
   Katla. That is the product, and it happens on your website, not on your machine.

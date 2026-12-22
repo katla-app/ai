@@ -20,8 +20,6 @@ of its own. It runs while the parser is still in `<head>`, which is what gets th
 Consent Mode default declared before your Google tag can initialise. It then fetches the
 engine, which carries your cookie inventory and the banner.
 
-You can also get it from the CLI with `katla install example.com`.
-
 If you would rather link it, `{siteId}.js` serves the same loader:
 
 ```html

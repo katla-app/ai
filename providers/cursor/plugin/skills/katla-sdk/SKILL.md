@@ -258,7 +258,7 @@ Set regulation: `regulation: 'auto'` (default), `'gdpr'`, or `'ccpa'` in widget 
 
 ## Static / Build-Time Cookies
 
-Read `references/static-cookies.md` for CLI pull, config, and programmatic API.
+Read `references/static-cookies.md` for `katla pull`, config, and programmatic API.
 
 **Config file (`katla.config.mjs`):**
 
@@ -266,7 +266,7 @@ Read `references/static-cookies.md` for CLI pull, config, and programmatic API.
 export default { siteId: 'your-site-id', dir: '.katla' };
 ```
 
-**CLI:** `katla pull` fetches cookies, policies, guard script, and manifest to `.katla/`.
+**Pull:** `katla pull`, which comes with `@katla.app/sdk`, fetches cookies, policies, guard script, and manifest to `.katla/`.
 
 ## Policy Embed
 
@@ -276,19 +276,6 @@ export default { siteId: 'your-site-id', dir: '.katla' };
 ```
 
 Supports `?format=full|privacy|cookie|table` and `?locale=de-DE`. Customizable via `window.KatlaPolicy.classes` or `window.KatlaPolicy.styles`.
-
-## CLI Reference
-
-Read `references/cli.md` for all CLI commands.
-
-```bash
-npm install -g @katla.app/cli
-katla login
-katla status
-katla domains ls
-katla domains scan example.com
-katla cookies ls example.com
-```
 
 ## Common Patterns
 

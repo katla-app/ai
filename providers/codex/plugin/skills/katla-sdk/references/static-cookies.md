@@ -21,7 +21,9 @@ module.exports = {
 };
 ```
 
-## CLI Pull
+## Pull
+
+The `katla pull` command comes with `@katla.app/sdk`, so there is nothing else to install.
 
 ```bash
 katla pull            # uses katla.config.mjs

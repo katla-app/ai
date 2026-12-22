@@ -86,8 +86,7 @@ script tag:
 
 Use the tag exactly as returned. Never guess or invent a site ID.
 
-Without the MCP server, the tag is in the Katla dashboard under **Install → Widget**, or from
-the CLI with `katla install example.com`.
+Without the MCP server, the tag is in the Katla dashboard under **Install → Widget**.
 
 ## Step 2: Put it in `<head>`
 
